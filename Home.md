@@ -1,4 +1,4 @@
-#Welcome to the JSONBin / JSONOut wiki!
+#JSONBin / JSONOut wiki!
 
 For an easy to read JSON specification, visit <http://json.org>. While the JSON format is trivial to read there are some details that may help clarify issues.
 
