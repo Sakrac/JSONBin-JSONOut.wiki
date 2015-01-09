@@ -1,7 +1,7 @@
 ###Summary
-- "Item" is used as a collective term to describe each json name/value, object, array and array element
+- "**Item**" is used as a collective term to describe each json name/value, object, array and array element
 - Input: JSON text file (already in memory, utf-8 or ansi assumed) and its size
-- Return: Pointer to an array of JBItem
+- Return: Pointer to an array of **JBItem**
 
 ##Preferences
 JSONBin can be configured by defining or commenting out the following labels near the top of JSONBin.h
