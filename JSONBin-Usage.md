@@ -59,11 +59,13 @@ JSONBin can be configured by defining or commenting out the following labels nea
 
 ##Typical Operation
     {
-        JBItem *pRoot = JSONBin(...) // pRoot is the root object, it will have children
+        // pRoot is the root object, it will have children
+        JBItem *pRoot = JSONBin(...);
         
         // Go through all the objects and array on the root of this JSON file
         for (JBItem *pChild = pRoot->getChild(); pChild; pChild = pChild->getSibling()) {
-            switch (pChild->getHash()) { // do something based on the hash of the name of the child item
+            // do something based on the hash of the name of the child item
+            switch (pChild->getHash()) {
                 case FNV1A_id:
                     ProcessIdItem(pChild);
                     break;
