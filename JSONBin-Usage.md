@@ -39,16 +39,27 @@ JSONBin can be configured by defining or commenting out the following labels nea
 	- **findByHash(**hash**)**: returns a child item of this item with a name that is hashed to this value
 
 - **JBIterator usage** (optional method of parsing, more STL-like)
-	**++**JBIterator: step to next item at current hierarchy level
-	**successor()**: return next item at current hierarchy level
-	**has_successor()**: check if there is a successor
-	*/->: return pointer to JBItem referenced by JBIterator
-	**==**/**!=**: compare if two iterators point to same JBItem
-	**bool()**: check if JBIterator has a valid reference to a JBItem
+	- **++**JBIterator: step to next item at current hierarchy level
+	- **successor()**: return next item at current hierarchy level
+	- **has_successor()**: check if there is a successor
+	- */->: return pointer to JBItem referenced by JBIterator
+	- **==**/**!=**: compare if two iterators point to same JBItem
+	- **bool()**: check if JBIterator has a valid reference to a JBItem
 
 ##Typical Operation
-'{'
-'\t'
+    {
+        JBItem *pRoot = JSONBin(...) // pRoot is the root object, it will have children
+        
+        // Go through all the objects and array on the root of this JSON file
+        for (JBItem *pChild = pRoot->getChild(); pChild; pChild = pChild->getSibling()) {
+            switch (pChild->getHash()) { // do something based on the hash of the name of the child item
+                case FNV1A_id:
+                    ProcessIdItem(pChild);
+                    break;
+                ...
+            }
+        }
+    }
 
 
 ###Detail of operation
