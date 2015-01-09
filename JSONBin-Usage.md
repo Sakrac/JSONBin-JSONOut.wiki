@@ -7,19 +7,19 @@
 JSONBin can be configured by defining or commenting out the following labels near the top of JSONBin.h
 (Preferably these would be precompile settings such as .vsprops):
 
-- JB_INLINE_STRINGS: direct pointers to strings; Easier debugging but breaks ability to relocate returned data or save/reload binary data.
-- JB_KEY_HASH: hashed keys; Store keys as hashed values. Define is also hash function. Useful with findByHash method to find a JBItem.
-- JB_KEY_HASH_AND_VALUE: both hashed keys and string keys; Keep both the key string AND key hash.
-- JB_64BIT_VALUES: 64 bit values; Converted numbers are stored as 64 bit, recommended for cases where values are read and then saved even if 32 bits are only necessary.
-- JB_WCHAR16: wchar_t support; Store strings in memory as wchar_t and assume that this means utf-16 (Windows makes this assumption). Makes it easier to work with Windows but a range of codes are not valid to store.
-- JB_UTF16_SURROGATE_PAIRS: utf-16 pairs; Non-standard but not really a good case for not supporting. Allows adding pairs of utf-16 characters using \ud800+high 10 bits, \udc00+low 10 bits for higher value utf-16 characters.
+- **JB_INLINE_STRINGS**: direct pointers to strings; Easier debugging but breaks ability to relocate returned data or save/reload binary data.
+- **JB_KEY_HASH**: hashed keys; Store keys as hashed values. Define is also hash function. Useful with findByHash method to find a JBItem.
+- **JB_KEY_HASH_AND_VALUE**: both hashed keys and string keys; Keep both the key string AND key hash.
+- **JB_64BIT_VALUES**: 64 bit values; Converted numbers are stored as 64 bit, recommended for cases where values are read and then saved even if 32 bits are only necessary.
+- **JB_WCHAR16**: wchar_t support; Store strings in memory as wchar_t and assume that this means utf-16 (Windows makes this assumption). Makes it easier to work with Windows but a range of codes are not valid to store.
+- **JB_UTF16_SURROGATE_PAIRS**: utf-16 pairs; Non-standard but not really a good case for not supporting. Allows adding pairs of utf-16 characters using \ud800+high 10 bits, \udc00+low 10 bits for higher value utf-16 characters.
 
 
 ##Usage
-- Call JSONBin with a text json file in memory
+- Call JSONBin with a JSON text file in memory
 - Check parsing stats with optional JBRet structure
 - Iterate over an array of fixed size items to process data (tree structure intact)
-- Single call to free(return address) to clean up.
+- Single call to free() to clean up.
 - JBItem member functions
 	- **getType()**: Get item type (JB_OBJECT, JB_STRING, etc. See JBType enum)
 	- **getHash()**: Get the hashed value of the item name (user defined or fnv1a)
