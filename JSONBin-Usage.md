@@ -5,7 +5,17 @@
 
 ##Preferences
 JSONBin can be configured by defining or commenting out the following labels near the top of JSONBin.h
-(Preferably these would be precompile settings such as .vsprops):
+(Preferably these would be precompile settings such as .vsprops).
+
+	//#define JB_INLINE_STRINGS
+	#define JB_KEY_HASH(hash, x) (((x) ^ hash) * JB_FNV1A_PRIME)
+	#define JB_KEY_HASH_AND_NAME
+	//#define JB_64BIT_VALUES
+	//#define JB_STRLEN
+	//#define JB_WCHAR16
+	#define JB_UTF16_SURROGATE_PAIRS
+	#define JB_HASH_COUNT_DIV 4
+	#define JB_HANDLE_UTF8_BOM
 
 - **JB_INLINE_STRINGS**: direct pointers to strings; Easier debugging but breaks ability to relocate returned data or save/reload binary data.
 - **JB_KEY_HASH**: hashed keys; Store keys as hashed values. Define is also hash function. Useful with findByHash method to find a JBItem.
@@ -13,7 +23,8 @@ JSONBin can be configured by defining or commenting out the following labels nea
 - **JB_64BIT_VALUES**: 64 bit values; Converted numbers are stored as 64 bit, recommended for cases where values are read and then saved even if 32 bits are only necessary.
 - **JB_WCHAR16**: wchar_t support; Store strings in memory as wchar_t and assume that this means utf-16 (Windows makes this assumption). Makes it easier to work with Windows but a range of codes are not valid to store.
 - **JB_UTF16_SURROGATE_PAIRS**: utf-16 pairs; Non-standard but not really a good case for not supporting. Allows adding pairs of utf-16 characters using \ud800+high 10 bits, \udc00+low 10 bits for higher value utf-16 characters.
-
+- **JB_HASH_COUNT_DIV**: size of hash table; This just controls the size of the hash table for deduplication of strings, if this number is smaller the hash table uses more memory but might be faster.
+- **JB_HANDLE_UTF8_BOM**: skip bom if detected; Typically it seems JSON files omits the utf-8 bom, but since it is an error if the first character of a JSON file isn't '{' this is a trivial and safe addition.
 
 ##Usage
 - Call JSONBin with a JSON text file in memory
@@ -77,4 +88,3 @@ Read in a text JSON file and return a binary interpretation with the following t
 - parser is fairly strict about input and will exit at the first issue but is not explicitly strict
 - string locale can conflict with JSON style so parsing is strictly utf-8 JSON
 - editing code locally to fit specific needs is encouraged rather than globally supporting every possible condition.
-
