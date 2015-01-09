@@ -7,10 +7,10 @@
 
 ##Usage
 - First create a **jout::JSONOut** structure to pass around; **new JSONOut** or simply create on stack (requires a bit over than 4 kb). You'll need to pass in a FILE pointer, either in the constructor or by calling **set_file()**.
-- Call '**push**' or '**element**' functions to add values, objects or arrays. Push functions take a name and a value, element functions requires an array and only takes values.
-- '**element**' usage can be replaced with '**push**', 'element' functions are provided to distinguish code writing arrays and code writing objects and the name argument passed in to push will just be ignored.
-- To add an object, call **push_object("name")** or **element_object()** if creating an object within an array.
-- To add an array, call **push_array("name")** or **element_array()** if creating an array within an array.
+- Call '**push(name, value)**' or '**element(value)**' functions to add values. Push functions take a name and a value, element functions requires an array and only takes values.
+- '**element()**' usage can be replaced with '**push(name)**', 'element' functions are provided to distinguish code writing arrays and code writing objects. The name argument passed in to **push()** will just be ignored.
+- To add an object, call **push_object(name)** or **element_object()** if creating an object within an array.
+- To add an array, call **push_array(name)** or **element_array()** if creating an array within an array.
 - To close an object or an array call **scope_end()**, or **close_array()**/**close_object()**.
 - To complete the JSON output call **finish()** and then close your file.
 - If an error occurs push/element function will return false and nothing further will be added to the file. It is safe to check for errors only occasionally or at the end. Call **last_error()** to get an error code (**JSONOut::JSONOutError**)
