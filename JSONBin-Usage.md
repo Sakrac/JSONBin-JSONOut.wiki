@@ -1,10 +1,12 @@
 ###Summary
-- Item is used to describe each json name/value, object, array and array element
+- "Item" is used as a collective term to describe each json name/value, object, array and array element
 - Input: JSON text file (already in memory, utf-8 or ansi assumed) and its size
 - Return: Pointer to an array of JBItem
 
 ##Preferences
-Optional compiled traits: (comment in/out defines or specify as precompiled flags)
+JSONBin can be configured by defining or commenting out the following labels near the top of JSONBin.h
+(Preferably these would be precompile settings such as .vsprops):
+
 - JB_INLINE_STRINGS: direct pointers to strings; Easier debugging but breaks ability to relocate returned data or save/reload binary data.
 - JB_KEY_HASH: hashed keys; Store keys as hashed values. Define is also hash function. Useful with findByHash method to find a JBItem.
 - JB_KEY_HASH_AND_VALUE: both hashed keys and string keys; Keep both the key string AND key hash.
@@ -19,47 +21,45 @@ Optional compiled traits: (comment in/out defines or specify as precompiled flag
 - Iterate over an array of fixed size items to process data (tree structure intact)
 - Single call to free(return address) to clean up.
 - JBItem member functions
-	- getType(): Get item type (JB_OBJECT, JB_STRING, etc. See JBType enum)
-	- getHash(): Get the hashed value of the item name (user defined or fnv1a)
-	- getName(): Get the name as a string (if included, otherwise a string of the hash)
-	- getNameLen(): Get the number of chars/wchars for the name
-	- getStr(): Get the string value of the item (requires type JB_STRING)
-	- getStrLen(): Get the length of the string value of the item
-	- getInt(): Get the integer value of the item (requires type JB_INT or JB_FLOAT)
-	- getFloat(): Get the float value of the item (requires type JB_INT or JB_FLOAT)
-	- getBool(): Get the bool value of the item (requires type JB_BOOL)
-	- getChild(): Get the first child item (requires type JB_OBJECT or JB_ARRAY)
-	- getSibling(): Get the next item at this level (returns 0 after last)
-	- getChildCount(): Get the number of child items (requires type JB_OBJECT or JB_ARRAY)
-	- size(): same function as getChildCount()
-	- end(): returns terminating JBIterator (NULL pointer)
-	- begin(): returns a JBIterator of getChild()
-	- findByHash(hash): returns a child item of this item with a name that is hashed to this value
+	- **getType()**: Get item type (JB_OBJECT, JB_STRING, etc. See JBType enum)
+	- **getHash()**: Get the hashed value of the item name (user defined or fnv1a)
+	- **getName()**: Get the name as a string (if included, otherwise a string of the hash)
+	- **getNameLen()**: Get the number of chars/wchars for the name
+	- **getStr()**: Get the string value of the item (requires type JB_STRING)
+	- **getStrLen()**: Get the length of the string value of the item
+	- **getInt()**: Get the integer value of the item (requires type JB_INT or JB_FLOAT)
+	- **getFloat()**: Get the float value of the item (requires type JB_INT or JB_FLOAT)
+	- **getBool()**: Get the bool value of the item (requires type JB_BOOL)
+	- **getChild()**: Get the first child item (requires type JB_OBJECT or JB_ARRAY)
+	- **getSibling()**: Get the next item at this level (returns 0 after last)
+	- **getChildCount()**: Get the number of child items (requires type JB_OBJECT or JB_ARRAY)
+	- **size()**: same function as getChildCount()
+	- **end()**: returns terminating JBIterator (NULL pointer)
+	- **begin()**: returns a JBIterator of getChild()
+	- **findByHash(**hash**)**: returns a child item of this item with a name that is hashed to this value
 
-- JBIterator usage (optional method of parsing, more STL-like)
-	++JBIterator: step to next item at current hierarchy level
-	successor(): return next item at current hierarchy level
-	has_successor(): check if there is a successor
+- **JBIterator usage** (optional method of parsing, more STL-like)
+	**++**JBIterator: step to next item at current hierarchy level
+	**successor()**: return next item at current hierarchy level
+	**has_successor()**: check if there is a successor
 	*/->: return pointer to JBItem referenced by JBIterator
-	==/!=: compare if two iterators point to same JBItem
-	bool(): check if JBIterator has a valid reference to a JBItem
+	**==**/**!=**: compare if two iterators point to same JBItem
+	**bool()**: check if JBIterator has a valid reference to a JBItem
+
+##Typical Operation
+'{'
+'\t'
+
 
 ###Detail of operation
 
 Read in a text JSON file and return a binary interpretation with the following traits:
-- single allocation (clean up all memory with a single call to free with the
-	returned pointer)
-- in order to speed up string de-duplication, a string cache is allocated
-	temporarily and potentially a lookup table for converted strings.
+- single allocation (clean up all memory with a single call to free with the returned pointer)
+- in order to speed up string de-duplication, a string cache is allocated temporarily and potentially a lookup table for converted strings.
 - if parsing returned data depth first always traverse memory linearly
-- unique strings similarly traverse memory linearly, duplicate strings are
-	shared.
-- if relocating memory no fixup required (binary can be saved to disk and
-	reloaded without re-processing or fixup).
-- it should be possible to re-generate a valid same ordered JSON text file from
-	binary data unless string keys were not stored. Floating point values
-	will only retain as much precision as the system allows. Also all text
-	codes will be converted to utf-8.
+- unique strings similarly traverse memory linearly, duplicate strings are shared.
+- if relocating memory no fixup required (binary can be saved to disk and reloaded without re-processing or fixup).
+- it should be possible to re-generate a valid same ordered JSON text file from binary data unless string keys were not stored. Floating point values will only retain as much precision as the system allows. Also all text codes will be converted to utf-8.
 
 ###Notes
 - result data size may be larger than text data size
