@@ -18,6 +18,8 @@ JSONOut is a C++ class with member functions for adding objects, arrays, name/va
 
 JSONOut is namespaced with jout.
 
+[[Detailed JSONOut Usage|JSONOut Usage]].
+
 ##Samples
 
 There are a variety of sample code included with a visual studio 2013 solution and an xcode workspace to simplify browsing.
