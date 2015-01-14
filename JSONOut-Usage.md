@@ -19,9 +19,11 @@
 Near the top of jsonout.h, comment in/out defines or specify as precompiled flags:
 
 	#define JO_SUPPORT_WCHAR
-	#define JO_FAST_FRAC	
+	#define JO_FAST_FRAC
+	#define JO_ALLOW_ROOT_ARRAY
 - **JO_SUPPORT_WCHAR**: Enable wchar_t as arguments to **push()**/**element()** functions
 - **JO_FAST_FRAC**: Since snprintf can be really slow with a massive amount, so enabling this makes JSONOut use an internal floating point to string function (default). This can be disabled.
+- **JO_ALLOW_ROOT_ARRAY**: Allows exporting a JSON file that is an array, meaning that the first character can be '[' instead of '{'. To export a JSON root array file pass this in as a constructor to JSONOut or call set_rootArray before adding any items. Note that this is not valid JSON file data but is a feature of some parsers.
 
 ##Notes
 - Users changing code to fit a purpose is encouraged over supplying a solution containing every possible suggestion and lots of bugs.
