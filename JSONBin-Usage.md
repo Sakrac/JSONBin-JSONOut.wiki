@@ -26,7 +26,7 @@ JSONBin can be configured by defining or commenting out the following labels nea
 - **JB_UTF16_SURROGATE_PAIRS**: utf-16 pairs; Non-standard but not really a good case for not supporting. Allows adding pairs of utf-16 characters using \ud800+high 10 bits, \udc00+low 10 bits for higher value utf-16 characters.
 - **JB_HASH_COUNT_DIV**: size of hash table; This just controls the size of the hash table for deduplication of strings, if this number is smaller the hash table uses more memory but might be faster.
 - **JB_HANDLE_UTF8_BOM**: skip bom if detected; Typically it seems JSON files omits the utf-8 bom, but since it is an error if the first character of a JSON file isn't '{' this is a trivial and safe addition.
-- **JB_ALLOW_ROOT_ARRAY**: some JSON files may begin with '[' instead of '{' indicating that the entire file is a JSON array. This trait handles that and if detected changes the root JBItem to JB_ARRAY instead of JB_ROOT. Note that this is not valid JSON file data but supporting it does not invalidate any other parsing feature. If this trait is disabled this type of file will return an error on parsing (JBERR_UNEXPECTED_BRACKET).
+- **JB_ALLOW_ROOT_ARRAY**: some JSON files may begin with '[' instead of '{' indicating that the entire file is a JSON array. This trait handles that and if detected changes the root JBItem to JB_ARRAY instead of JB_ROOT. If this trait is disabled this type of file will return an error on parsing (JBERR_UNEXPECTED_BRACKET).
 
 ##Usage
 - Call JSONBin with a JSON text file in memory
